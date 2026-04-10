@@ -1,0 +1,269 @@
+/* Calendar Container */
+.calendar-container {
+  padding: 2rem;
+  animation: slideInUp 0.8s ease-out;
+}
+
+.calendar-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* Calendar Display */
+.calendar-display {
+  background: linear-gradient(135deg, rgba(255, 152, 0, 0.08), rgba(255, 87, 34, 0.05));
+  padding: 1.5rem;
+  border-radius: 15px;
+  border: 2px solid rgba(255, 152, 0, 0.2);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  gap: 1rem;
+}
+
+.calendar-month {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #ffcc80;
+  margin: 0;
+  text-align: center;
+  flex: 1;
+  letter-spacing: 0.5px;
+}
+
+.calendar-nav {
+  background: rgba(255, 152, 0, 0.1);
+  border: 2px solid rgba(255, 152, 0, 0.3);
+  color: #ffb74d;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.calendar-nav:hover {
+  background: rgba(255, 152, 0, 0.2);
+  border-color: rgba(255, 152, 0, 0.6);
+  transform: scale(1.1);
+}
+
+.calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.weekday {
+  text-align: center;
+  font-weight: 600;
+  color: rgba(255, 204, 128, 0.8);
+  font-size: 0.85rem;
+  padding: 0.5rem;
+}
+
+.calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.5rem;
+}
+
+.calendar-day {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid rgba(255, 152, 0, 0.1);
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.8);
+  transition: all 0.3s ease;
+}
+
+.calendar-day:hover {
+  background: rgba(255, 152, 0, 0.15);
+  border-color: rgba(255, 152, 0, 0.4);
+  transform: scale(1.05);
+}
+
+.calendar-day.today {
+  background: rgba(255, 152, 0, 0.3);
+  border-color: rgba(255, 152, 0, 0.6);
+  color: #ffcc80;
+  font-weight: 700;
+}
+
+.calendar-day.selected {
+  background: linear-gradient(135deg, rgba(255, 152, 0, 0.5), rgba(255, 87, 34, 0.3));
+  border-color: rgba(255, 152, 0, 0.8);
+  color: #fff;
+  box-shadow: 0 0 15px rgba(255, 152, 0, 0.4);
+}
+
+.calendar-empty {
+  aspect-ratio: 1;
+}
+
+/* Date Search Section */
+.date-search-section {
+  background: linear-gradient(135deg, rgba(255, 152, 0, 0.1), rgba(255, 87, 34, 0.05));
+  padding: 1.5rem;
+  border-radius: 15px;
+  border: 2px solid rgba(255, 152, 0, 0.2);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.date-search-section h4 {
+  font-size: 1.1rem;
+  color: #ffcc80;
+  margin: 0;
+  text-align: center;
+}
+
+.date-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.date-input {
+  padding: 0.8rem;
+  font-size: 1rem;
+  border: 2px solid rgba(255, 152, 0, 0.3);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffcc80;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.date-input::placeholder {
+  color: rgba(255, 204, 128, 0.5);
+}
+
+.date-input:focus {
+  outline: none;
+  border-color: rgba(255, 152, 0, 0.7);
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 0 15px rgba(255, 152, 0, 0.3);
+}
+
+.search-date-btn {
+  padding: 0.8rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  background: linear-gradient(135deg, rgba(255, 152, 0, 0.4), rgba(255, 87, 34, 0.3));
+  color: #ffcc80;
+  border: 2px solid rgba(255, 152, 0, 0.5);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(10px);
+}
+
+.search-date-btn:hover {
+  background: linear-gradient(135deg, rgba(255, 152, 0, 0.6), rgba(255, 87, 34, 0.5));
+  color: #fff;
+  border-color: rgba(255, 152, 0, 0.8);
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(255, 152, 0, 0.3);
+}
+
+.search-date-btn:active {
+  transform: scale(0.98);
+}
+
+/* Date Result */
+.date-result {
+  text-align: center;
+  padding: 1rem;
+  background: rgba(255, 152, 0, 0.1);
+  border: 2px solid rgba(255, 152, 0, 0.3);
+  border-radius: 8px;
+  animation: slideInUp 0.4s ease-out;
+}
+
+.result-date {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0 0 0.5rem;
+}
+
+.result-day {
+  font-size: 1.1rem;
+  color: #ffcc80;
+  margin: 0;
+  font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .calendar-wrapper {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .calendar-display {
+    padding: 1rem;
+  }
+
+  .date-search-section {
+    padding: 1rem;
+  }
+
+  .calendar-month {
+    font-size: 1.1rem;
+  }
+
+  .calendar-day {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .calendar-container {
+    padding: 1rem;
+  }
+
+  .calendar-display {
+    padding: 0.8rem;
+  }
+
+  .calendar-month {
+    font-size: 0.95rem;
+  }
+
+  .calendar-nav {
+    width: 35px;
+    height: 35px;
+    font-size: 1rem;
+  }
+
+  .weekday {
+    font-size: 0.75rem;
+  }
+
+  .calendar-day {
+    font-size: 0.8rem;
+  }
+}
