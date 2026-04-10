@@ -14,7 +14,6 @@ const Timeline = () => {
   const [showGallery, setShowGallery] = useState(false);
   const [jumpInputYear, setJumpInputYear] = useState("");
   const [isYearEntering, setIsYearEntering] = useState(false);
-  const [autoJumpTimer, setAutoJumpTimer] = useState(null);
 
   const event = getEventForYear(year);
   const images = getImagesForYear(year);
@@ -42,30 +41,6 @@ const Timeline = () => {
     const timer = setTimeout(() => setIsYearEntering(false), 1200);
     return () => clearTimeout(timer);
   }, [year]);
-
-  // Auto-jump with debounce when year input is complete
-  useEffect(() => {
-    if (autoJumpTimer) {
-      clearTimeout(autoJumpTimer);
-    }
-
-    if (jumpInputYear && jumpInputYear.length === 4) {
-      const timer = setTimeout(() => {
-        const targetYear = parseInt(jumpInputYear);
-        if (!isNaN(targetYear) && targetYear >= 1940 && targetYear <= 2050) {
-          handleYearSelect(targetYear);
-          setJumpInputYear("");
-        }
-      }, 500); // 500ms delay after typing stops
-      setAutoJumpTimer(timer);
-    }
-
-    return () => {
-      if (autoJumpTimer) {
-        clearTimeout(autoJumpTimer); 
-      }
-    };
-  }, [jumpInputYear]);
 
   const handleYearJump = (value) => {
     jumpYear(value);
@@ -154,25 +129,21 @@ const Timeline = () => {
         <div className="jump-year-box">
           <input
             type="number"
-            placeholder="Enter year (auto-jump on complete)"
+            placeholder="Enter year"
             value={jumpInputYear}
             onChange={(e) => setJumpInputYear(e.target.value)}
             onKeyPress={(e) => e.key === "Enter" && handleJumpToYear()}
+            onFocus={() => {
+              const yearBox = document.querySelector('.year-box');
+              if (yearBox) {
+                yearBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }
+            }}
             className={`jump-year-input ${jumpInputYear.length === 4 ? 'ready-to-jump' : ''}`}
             min="1940"
             max="2050"
             maxLength="4"
           />
-          {jumpInputYear.length === 4 && (
-            <div className="jump-ready-indicator">
-              <span className="jump-indicator-pulse">⚡ Auto-jumping...</span>
-            </div>
-          )}
-          {jumpInputYear.length < 4 && jumpInputYear && (
-            <div className="jump-hint">
-              <span className="digits-remaining">{4 - jumpInputYear.length} more digit{4 - jumpInputYear.length !== 1 ? 's' : ''}</span>
-            </div>
-          )}
           <button className="jump-year-btn" onClick={handleJumpToYear} disabled={jumpInputYear.length !== 4}>
             🚀 Jump
           </button>
